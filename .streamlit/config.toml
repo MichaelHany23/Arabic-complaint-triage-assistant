@@ -1,0 +1,53 @@
+[theme]
+primaryColor = "#9A6718"
+backgroundColor = "#FAF7F2"
+secondaryBackgroundColor = "#F0EBE1"
+textColor = "#111827"
+borderColor = "#DED6C8"
+linkColor = "#8A5A10"
+font = "'IBM Plex Sans Arabic':https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap"
+headingFont = "'IBM Plex Sans Arabic':https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@600;700&display=swap"
+codeFont = "'JetBrains Mono':https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap"
+baseFontSize = 15
+metricValueFontSize = "2rem"
+metricValueFontWeight = 700
+baseRadius = "8px"
+buttonRadius = "8px"
+paddingTop = "1.2rem"
+paddingBottom = "2rem"
+chartCategoricalColors = ["#9A6718", "#0F766E", "#1D4ED8", "#B91C1C", "#6D28D9", "#475569"]
+
+[theme.light]
+primaryColor = "#9A6718"
+backgroundColor = "#FAF7F2"
+secondaryBackgroundColor = "#F0EBE1"
+textColor = "#111827"
+borderColor = "#DED6C8"
+linkColor = "#8A5A10"
+dataframeHeaderBackgroundColor = "#E6DFD2"
+dataframeHeaderTextColor = "#111827"
+dataframeBorderColor = "#DED6C8"
+
+[theme.sidebar]
+backgroundColor = "#0F172A"
+secondaryBackgroundColor = "#1E293B"
+codeBackgroundColor = "#1E293B"
+codeTextColor = "#F8FAFC"
+textColor = "#F8FAFC"
+borderColor = "#334155"
+primaryColor = "#B7791F"
+linkColor = "#FBBF24"
+paddingTop = "0.75rem"
+paddingBottom = "1.5rem"
+
+[theme.dark]
+primaryColor = "#B7791F"
+backgroundColor = "#0B1120"
+secondaryBackgroundColor = "#131C31"
+textColor = "#F1F5F9"
+borderColor = "#26334D"
+linkColor = "#FBBF24"
+dataframeHeaderBackgroundColor = "#1E293B"
+dataframeHeaderTextColor = "#F8FAFC"
+dataframeBorderColor = "#26334D"
+chartCategoricalColors = ["#F59E0B", "#2DD4BF", "#60A5FA", "#F87171", "#A78BFA", "#94A3B8"]

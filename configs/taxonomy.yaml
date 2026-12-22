@@ -1,0 +1,107 @@
+brand:
+  name_en: "Nuzul AI"
+  name_ar: "نُزُل"
+  tagline_en: "From Arabic Guest Complaint to Optimal Floor Dispatch in Under 50ms"
+  tagline_ar: "من شكوى النزيل إلى التوجيه التشغيلي الأمثل"
+
+escalation:
+  human_or_llm_review_cost: 4.0
+  default_budget_fraction: 0.20
+  travel_buffer_minutes: 5
+
+precedence_rules:
+  # Engineering/Maintenance must finish fixing leaks/HVAC before Housekeeping cleans the room
+  - predecessor: "maintenance"
+    successor: "housekeeping"
+    reason: "Complete plumbing/HVAC repair before room turnover cleaning to prevent rework"
+
+categories:
+  - id: 1
+    slug: "housekeeping"
+    name_en: "Housekeeping"
+    name_ar: "الإشراف الداخلي والنظافة"
+    hotkey: "1"
+    dispatchable: true
+    sla_minutes:
+      critical: 30
+      standard: 90
+    service_duration_minutes: 25
+    fn_cost: 36.0
+    fp_cost: 9.0
+    overflow_penalty: 140.0
+    default_shift_staff: 3
+
+  - id: 2
+    slug: "maintenance"
+    name_en: "Engineering & Maintenance"
+    name_ar: "الصيانة والشؤون الهندسية"
+    hotkey: "2"
+    dispatchable: true
+    sla_minutes:
+      critical: 25
+      standard: 75
+    service_duration_minutes: 30
+    fn_cost: 52.0
+    fp_cost: 11.0
+    overflow_penalty: 180.0
+    default_shift_staff: 2
+
+  - id: 3
+    slug: "front_desk"
+    name_en: "Front Office & Guest Relations"
+    name_ar: "المكاتب الأمامية وعلاقات النزلاء"
+    hotkey: "3"
+    dispatchable: true
+    sla_minutes:
+      critical: 20
+      standard: 60
+    service_duration_minutes: 15
+    fn_cost: 38.0
+    fp_cost: 8.0
+    overflow_penalty: 130.0
+    default_shift_staff: 2
+
+  - id: 4
+    slug: "food_beverage"
+    name_en: "Food & Beverage"
+    name_ar: "الأغذية والمشروبات"
+    hotkey: "4"
+    dispatchable: true
+    sla_minutes:
+      critical: 25
+      standard: 90
+    service_duration_minutes: 20
+    fn_cost: 30.0
+    fp_cost: 7.5
+    overflow_penalty: 110.0
+    default_shift_staff: 2
+
+  - id: 5
+    slug: "facilities_it"
+    name_en: "IT & Shared Facilities"
+    name_ar: "المرافق وتقنية المعلومات"
+    hotkey: "5"
+    dispatchable: true
+    sla_minutes:
+      critical: 30
+      standard: 105
+    service_duration_minutes: 20
+    fn_cost: 28.0
+    fp_cost: 7.0
+    overflow_penalty: 100.0
+    default_shift_staff: 1
+
+  - id: 6
+    slug: "commercial_digest"
+    name_en: "GM & Revenue Digest"
+    name_ar: "الإدارة والتسعير (تقرير دوري)"
+    hotkey: "6"
+    dispatchable: false
+    sla_minutes:
+      critical: 1440
+      standard: 1440
+    service_duration_minutes: 0
+    fn_cost: 10.0
+    fp_cost: 4.0
+    overflow_penalty: 0.0
+    default_shift_staff: 0

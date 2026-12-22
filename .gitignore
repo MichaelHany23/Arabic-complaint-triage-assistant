@@ -1,0 +1,36 @@
+# Strictly protect raw & processed HARD dataset from ever being committed (Ticket 01 License Hygiene)
+data/raw/
+data/processed/
+data/annotations/
+*.tsv
+*.rar
+*.zip
+!*synthetic_presets.json
+
+# Model weights, caches, and API response caches
+artifacts/checkpoints/
+artifacts/onnx/
+artifacts/llm_cache/
+*.pt
+*.pth
+*.bin
+*.safetensors
+*.onnx
+*.gguf
+
+# Environment & secrets
+.env
+.env.*
+.venv/
+venv/
+
+# Python / OS / IDE
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+dist/
+build/
+.DS_Store
+Thumbs.db
