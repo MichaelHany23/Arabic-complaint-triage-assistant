@@ -47,13 +47,16 @@ flowchart LR
 # 1. Install package + dev tools
 pip install -e ".[dev]"
 
-# 2. Run the pytest suite (data hygiene, OR MILP optimality & precedence, guardrails, headless Streamlit AppTest)
+# 2. Run the pytest suite (14 tests: data hygiene, OR MILP optimality & precedence, guardrails, headless Streamlit AppTest)
 pytest
 
-# 3. Launch the branded Nuzul AI Executive Console
+# 3. Verify local CUDA GPU, ML stack, and Ollama readiness
+python scripts/audit_environment.py
+
+# 4. Launch the branded Nuzul AI Executive Console
 streamlit run streamlit_app.py
 
-# 4. Launch the fast blind/active review annotator for the 7-hour HARD labeling sprint
+# 5. Launch the native-hotkey review annotator (keys 1-6, U, 0, Enter, Left/Right) for the HARD labeling sprint
 streamlit run tools/annotator.py
 ```
 
@@ -74,6 +77,22 @@ python scripts/run_benchmark.py
 
 ---
 
+## Verified Data Hygiene Audit & Build Progress
+
+Running `scripts/prepare_hard.py` on the local unbalanced HARD corpus (`409,562` raw rows, strictly gitignored) produced the following verified, zero-leakage splits:
+
+| Metric / Split | Verified Result |
+|---|---|
+| **Raw HARD rows ingested** | `409,562` rows (`159.3 MB` UTF-16 TSV, gitignored) |
+| **Filtered unique corpus (1–2★ + stratified 3★, >=3 words)** | `61,274` unique Arabic reviews |
+| **Booking.com rating-leaking title prefixes stripped** | **`38.57%`** of filtered reviews |
+| **Personal staff/contact PII mentions masked** | **`372`** reviews scrubbed (`[اسم موظف]`, `[رقم هاتف]`) |
+| **Hotel-disjoint split integrity (`GroupShuffleSplit`)** | `0` shared properties across `731` train, `183` val, and `258` Gold test hotels |
+| **Annotation splits generated** | `pilot_50` (`50`), `gold_test_blind` (`450`, 100% blind), `calibration_val` (`300`), `train_active` (`1,250`), `self_consistency_50` (`50`) |
+| **Verified local training environment** | `NVIDIA GeForce RTX 5070 Laptop GPU (8 GB)` · `PyTorch 2.11.0+cu128` · `transformers 5.12.1` · `14/14` tests passing |
+
+---
+
 ## License, Privacy & IP Hygiene
 
 | Component | Choice | Policy & Rationale |
@@ -90,7 +109,9 @@ python scripts/run_benchmark.py
 
 - [triage-map/map.md](triage-map/map.md) — Locked Wayfinder specification (`01` through `09`).
 - [docs/case_study.md](docs/case_study.md) — Executive & technical portfolio case study (Business Model, NLP Calibration, Operations Research formulations, and Findings).
+- [docs/annotation_guide.md](docs/annotation_guide.md) — Day 2–4 human annotation playbook and department decision-boundary rules.
 - [configs/taxonomy.yaml](configs/taxonomy.yaml) — 6-department routing schema, SLA targets, asymmetric FN/FP costs, and room precedence rules.
 - [src/nuzul/or_engine/](src/nuzul/or_engine/) — Cost-sensitive selective triage LP, Hybrid Cascade Pareto analyzer, and HiGHS MILP shift scheduler.
 - [src/nuzul/replies/](src/nuzul/replies/) — Hospitality Arabic reply drafter and deterministic compensation/coverage guardrail verifier.
+- [tools/annotator.py](tools/annotator.py) — Native single-keystroke Streamlit annotation console (`1`–`6`, `U`, `0`, `Enter`) with live pace/ETA tracking and blind-mode enforcement.
 - [streamlit_app.py](streamlit_app.py) & [app_pages/](app_pages/) — Three-view Nuzul AI console (`Live Triage Desk`, `OR Shift Command Center`, `Benchmark Explorer`).

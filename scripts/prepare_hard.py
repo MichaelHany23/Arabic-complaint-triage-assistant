@@ -4,7 +4,10 @@ from __future__ import annotations
 
 import argparse
 import json
+import sys
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
 from nuzul.config import REPO_ROOT, load_experiments_config
 from nuzul.data.hard_pipeline import load_hard_tsv, prepare_hard_splits

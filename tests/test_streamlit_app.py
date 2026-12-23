@@ -21,3 +21,10 @@ def test_streamlit_console_all_pages_render_without_exception() -> None:
     at.switch_page("app_pages/benchmark_explorer.py")
     at.run()
     assert not at.exception, f"Benchmark explorer raised exception: {at.exception}"
+
+
+def test_fast_hotkey_annotator_renders_without_exception() -> None:
+    at = AppTest.from_file(str(REPO_ROOT / "tools" / "annotator.py"), default_timeout=20)
+    at.run()
+    assert not at.exception, f"Fast hotkey annotator raised exception: {at.exception}"
+

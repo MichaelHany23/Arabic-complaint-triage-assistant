@@ -4,8 +4,11 @@ from __future__ import annotations
 
 import argparse
 import json
+import sys
 from pathlib import Path
 from typing import Any
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
 from nuzul.config import REPO_ROOT, load_experiments_config, load_taxonomy
 from nuzul.models.encoder_trainer import export_encoder_to_onnx, train_arabic_encoder

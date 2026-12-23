@@ -115,7 +115,7 @@ def train_arabic_encoder(
         per_device_eval_batch_size=batch_size,
         learning_rate=learning_rate,
         weight_decay=0.01,
-        warmup_ratio=0.1,
+        warmup_steps=0.1,
         fp16=use_fp16,
         eval_strategy="epoch",
         save_strategy="epoch",

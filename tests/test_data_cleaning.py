@@ -68,12 +68,20 @@ def test_hotel_disjoint_group_split_zero_leakage(tmp_path: Path) -> None:
         gold_test_size=15,
         calibration_val_size=12,
         train_target_size=40,
+        pilot_size=10,
         consistency_overlap=8,
         seed=42,
     )
     assert stats["gold_test_count"] == 15
+    assert stats["pilot_50_count"] == 10
     assert stats["self_consistency_count"] == 8
     assert stats["title_leak_stripped_share"] == 1.0
+
+    import json
+
+    gold_first = json.loads((tmp_path / "gold_test_blind.jsonl").read_text(encoding="utf-8").splitlines()[0])
+    assert gold_first["blind_mode"] is True
+    assert gold_first["suggested_labels"] == []
 
 
 def test_intra_annotator_agreement_kappa() -> None:

@@ -4,10 +4,13 @@ from __future__ import annotations
 
 import argparse
 import json
+import sys
 from pathlib import Path
 from typing import Any
 
 import numpy as np
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
 from nuzul.config import REPO_ROOT, load_synthetic_presets, load_taxonomy
 from nuzul.evaluation.metrics import evaluate_multilabel_predictions
