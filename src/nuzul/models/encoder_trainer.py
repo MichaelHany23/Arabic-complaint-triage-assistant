@@ -235,3 +235,38 @@ class OnnxArabicRouter:
             },
         )[0]
         return expit(logits / self.temperatures[None, :])
+
+
+class TorchArabicRouter:
+    """Direct PyTorch inference wrapper for fine-tuned CAMeLBERT-Mix + Temperature Scaling."""
+
+    def __init__(self, checkpoint_dir: Path, max_length: int = 192) -> None:
+        import torch
+        from transformers import AutoModelForSequenceClassification, AutoTokenizer
+
+        self.device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+        self.tokenizer = AutoTokenizer.from_pretrained(str(checkpoint_dir))
+        self.model = AutoModelForSequenceClassification.from_pretrained(str(checkpoint_dir)).to(
+            self.device
+        )
+        self.model.eval()
+        cal = json.loads((checkpoint_dir / "temperature_scaling.json").read_text(encoding="utf-8"))
+        self.category_slugs: list[str] = list(cal["category_slugs"])
+        self.temperatures = np.asarray(cal["temperatures"], dtype=np.float64)
+        self.max_length = max_length
+
+    def predict_proba(self, texts: list[str]) -> np.ndarray:
+        import torch
+        from scipy.special import expit
+
+        cleaned = [clean_review_text(t, scrub_pii=False)[0] for t in texts]
+        enc = self.tokenizer(
+            cleaned,
+            padding=True,
+            truncation=True,
+            max_length=self.max_length,
+            return_tensors="pt",
+        ).to(self.device)
+        with torch.no_grad():
+            logits = self.model(**enc).logits.detach().cpu().numpy()
+        return np.clip(expit(logits / self.temperatures[None, :]), 0.01, 0.99)

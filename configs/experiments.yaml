@@ -12,9 +12,9 @@ encoders:
     license: "Apache-2.0"
     commercial_allowed: true
     max_length: 192
-    batch_size: 32
-    learning_rate: 3.0e-5
-    epochs: 5
+    batch_size: 16
+    learning_rate: 4.0e-5
+    epochs: 10
     fp16: true
   research_ablation:
     name: "MARBERTv2"
@@ -22,9 +22,9 @@ encoders:
     license: "Research-Only"
     commercial_allowed: false
     max_length: 192
-    batch_size: 32
-    learning_rate: 2.5e-5
-    epochs: 5
+    batch_size: 16
+    learning_rate: 3.5e-5
+    epochs: 10
     fp16: true
 
 llm_pricing_usd_per_1m_tokens:

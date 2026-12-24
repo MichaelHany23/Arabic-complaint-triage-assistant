@@ -13,7 +13,6 @@ from sklearn.model_selection import GroupShuffleSplit
 
 from nuzul.config import load_taxonomy
 from nuzul.data.cleaning import clean_review_text, normalize_arabic_for_dedup
-from nuzul.models.tfidf_baseline import build_synthetic_demo_router
 
 EXPECTED_COLUMNS = [
     "no",
@@ -71,6 +70,8 @@ def prepare_hard_splits(
     seed: int = 42,
 ) -> dict[str, Any]:
     """Clean, deduplicate, and group-split HARD by ``Hotel name`` with zero leakage."""
+    from nuzul.models.tfidf_baseline import build_synthetic_demo_router
+
     rng = np.random.default_rng(seed)
     tax = load_taxonomy()
     demo_router = build_synthetic_demo_router(tax)

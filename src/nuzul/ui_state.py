@@ -22,7 +22,7 @@ def get_cached_taxonomy() -> TaxonomyConfig:
 
 @st.cache_resource(max_entries=2)
 def get_active_router() -> tuple[Any, str]:
-    """Load exported ONNX CAMeLBERT-Mix router if present, else fast calibrated synthetic router."""
+    """Load ONNX or PyTorch CAMeLBERT-Mix router if trained, else fast synthetic demo router."""
     onnx_path = REPO_ROOT / "artifacts" / "onnx" / "CAMeLBERT-Mix.onnx"
     ckpt_candidates = sorted((REPO_ROOT / "artifacts" / "checkpoints").glob("CAMeLBERT-Mix*/best_model"))
     if onnx_path.is_file() and ckpt_candidates:
@@ -30,7 +30,15 @@ def get_active_router() -> tuple[Any, str]:
             from nuzul.models.encoder_trainer import OnnxArabicRouter
 
             router = OnnxArabicRouter(Path(ckpt_candidates[0]), onnx_path)
-            return router, "CAMeLBERT-Mix (ONNX FP32 + Temperature Scaled)"
+            return router, "CAMeLBERT-Mix (ONNX + Temperature Scaled)"
+        except Exception:
+            pass
+    if ckpt_candidates:
+        try:
+            from nuzul.models.encoder_trainer import TorchArabicRouter
+
+            router = TorchArabicRouter(Path(ckpt_candidates[0]))
+            return router, "CAMeLBERT-Mix (Fine-Tuned Apache-2.0 + Temp Scaled)"
         except Exception:
             pass
     tax = get_cached_taxonomy()
@@ -79,7 +87,18 @@ def build_shift_ticket_batch(batch_size: int, seed: int = 42) -> list[ShiftTicke
 
 @st.cache_data(max_entries=2)
 def get_cached_benchmark_views() -> tuple[pd.DataFrame, pd.DataFrame, pd.DataFrame]:
-    """Compute or load model comparison, Hybrid Cascade Pareto curve, and OR shift regret."""
+    """Load real RTX 5070 Predict-Then-Optimize results if present, else synthetic preview."""
+    real_path = REPO_ROOT / "data" / "real_benchmark_results.json"
+    if real_path.is_file():
+        import json
+
+        payload = json.loads(real_path.read_text(encoding="utf-8"))
+        return (
+            pd.DataFrame(payload["scorecard"]),
+            pd.DataFrame(payload["hybrid_cascade_pareto"]),
+            pd.DataFrame(payload["or_shift_regret"]),
+        )
+
     tax = get_cached_taxonomy()
     presets = get_presets()
     texts = [p["text"] for p in presets]

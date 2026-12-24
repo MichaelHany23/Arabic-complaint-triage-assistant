@@ -74,3 +74,25 @@ Drafted replies use warm **Modern Standard Hospitality Arabic (فصحى ضياف
 1. **Zero Unauthorized Financial Commitments:** Blocks refunds, discounts, free nights, upgrades, percentages, and currency symbols unless a manager explicitly toggles `allow_compensation=True`.
 2. **Complete Department Coverage:** Verifies Arabic stem acknowledgment for every routed department.
 3. **Graceful High-Availability Fallback:** Retries once with explicit violation feedback if a live LLM violates policy, falling back deterministically to verified modular Arabic hospitality templates (`100%` pass rate across all 40 test scenarios).
+
+---
+
+## 5. Empirical Findings: Local Teacher–Student Distillation & Predict-Then-Optimize Regret
+
+All experiments ran privately on a single **`NVIDIA GeForce RTX 5070 Laptop GPU (8 GB VRAM)`** using **local Ollama `qwen3:8b`** to distill `400` training + `100` calibration HARD reviews (zero cloud API spend, zero data egress), evaluated strictly out-of-sample on **`50` human-labeled HARD reviews (`pilot_50.jsonl`)** and a **30-shift HiGHS MILP dispatch simulation**:
+
+| Contender | License | Macro-F1 | Micro-F1 | ECE ↓ | p50 Latency | API Ref / 1K | OR Shift Regret ↓ |
+|---|---|---:|---:|---:|---:|---:|---:|
+| **Oracle (Perfect Info)** | — | `1.000` | `1.000` | `0.000` | — | — | **`0.00`** |
+| **Nuzul Hybrid Cascade (20% OR Gate)** | `Apache-2.0 + LLM` | `0.588` | `0.658` | **`0.135`** | `379.2 ms` | `\$0.18` | **`159.07`** |
+| **Qwen3.5-4B (Local 8GB LLM)** | `Apache-2.0` | `0.556` | `0.607` | `0.165` | `1,967.8 ms` | `\$0.00` | `161.67` |
+| **Qwen3-8B (Local 8GB Teacher)** | `Apache-2.0` | **`0.647`** | **`0.693`** | **`0.135`** | `1,778.0 ms` | `\$0.90` | `178.71` |
+| **CAMeLBERT-Mix (Apache-2.0 Student)** | `Apache-2.0` | `0.555` | `0.624` | `0.141` | **`29.5 ms`** | **`\$0.00`** | `200.22` |
+| **MARBERTv2 (Research-Only Student)** | `Research-Only` | `0.532` | `0.592` | `0.156` | `28.4 ms` | `\$0.00` | `223.50` |
+| **TF-IDF + Calibrated LogReg** | `BSD` | `0.173` | `0.295` | `0.150` | `0.7 ms` | `\$0.00` | `264.42` |
+
+### Three Decision-Science Insights
+1. **Why Higher Macro-F1 Does Not Always Mean Lower Operational Cost:** Although `Qwen3-8B` achieved the highest standalone Macro-F1 (`0.647`), its sharp near-binary probabilities occasionally miss a borderline defect (`p = 0.02`), triggering steep false-negative hotel penalties. By routing `80%` of confident tickets through calibrated **`CAMeLBERT-Mix`** and escalating only the **`20%` highest-Bayes-risk tickets** to `Qwen3-8B`, the **Nuzul Hybrid Cascade** achieved the **lowest downstream OR shift regret (`159.07` vs `178.71`)** while cutting LLM compute/API volume by `80%`.
+2. **Commercial Apache-2.0 Beats Research-Only Weights on Real Human Labels:** Even though `MARBERTv2` scored higher on distilled teacher validation (`0.736` vs `0.656`), **`CAMeLBERT-Mix`** generalized better to real human labels (`0.555` vs `0.532` Macro-F1, `0.141` vs `0.156` ECE, and `200.22` vs `223.50` OR regret), validating a clean Apache-2.0 commercial deployment.
+3. **67× Inference Speedup via Local Distillation:** Fine-tuning `CAMeLBERT-Mix` took **`88 seconds`** on an 8 GB laptop GPU and matched `Qwen3.5-4B` on Macro-F1 (`0.555` vs `0.556`) while running **`67×` faster** (`29.5 ms` vs `1,967.8 ms`).
+

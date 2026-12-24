@@ -11,11 +11,14 @@ Keyboard workflow (zero mouse needed):
 from __future__ import annotations
 
 import json
+import sys
 import time
 from pathlib import Path
 from typing import Any
 
 import streamlit as st
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
 from nuzul.config import REPO_ROOT, load_synthetic_presets, load_taxonomy
 

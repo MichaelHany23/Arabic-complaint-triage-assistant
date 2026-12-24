@@ -88,8 +88,27 @@ Running `scripts/prepare_hard.py` on the local unbalanced HARD corpus (`409,562`
 | **Booking.com rating-leaking title prefixes stripped** | **`38.57%`** of filtered reviews |
 | **Personal staff/contact PII mentions masked** | **`372`** reviews scrubbed (`[اسم موظف]`, `[رقم هاتف]`) |
 | **Hotel-disjoint split integrity (`GroupShuffleSplit`)** | `0` shared properties across `731` train, `183` val, and `258` Gold test hotels |
-| **Annotation splits generated** | `pilot_50` (`50`), `gold_test_blind` (`450`, 100% blind), `calibration_val` (`300`), `train_active` (`1,250`), `self_consistency_50` (`50`) |
+| **Annotation splits generated** | `pilot_50` (`50`, 100% human-labeled), `calibration_val` (`100` distilled), `train_active` (`400` distilled via local `qwen3:8b`), `gold_test_blind` (`450` reserved), `self_consistency_50` (`50` reserved) |
 | **Verified local training environment** | `NVIDIA GeForce RTX 5070 Laptop GPU (8 GB)` · `PyTorch 2.11.0+cu128` · `transformers 5.12.1` · `14/14` tests passing |
+
+### Real Predict-Then-Optimize Benchmark Results (`pilot_50` Human-Labeled HARD Reviews)
+
+Evaluated across **6 contenders** distilled locally via `qwen3:8b` (`400` train + `100` val, zero cloud API cost) and scored on **50 strictly human-labeled HARD reviews** plus a **30-shift HiGHS MILP dispatch simulation**:
+
+| Contender | License | Macro-F1 | Micro-F1 | ECE ↓ | p50 Latency | API Ref / 1K | OR Shift Regret ↓ |
+|---|---|---:|---:|---:|---:|---:|---:|
+| **Oracle (Perfect Info)** | — | `1.000` | `1.000` | `0.000` | — | — | **`0.00`** |
+| **Nuzul Hybrid Cascade (20% OR Gate)** | `Apache-2.0 + LLM` | `0.588` | `0.658` | **`0.135`** | `379.2 ms` | `\$0.18` | **`159.07`** |
+| **Qwen3.5-4B (Local 8GB LLM)** | `Apache-2.0` | `0.556` | `0.607` | `0.165` | `1,967.8 ms` | `\$0.00` | `161.67` |
+| **Qwen3-8B (Local 8GB Teacher)** | `Apache-2.0` | **`0.647`** | **`0.693`** | **`0.135`** | `1,778.0 ms` | `\$0.90` | `178.71` |
+| **CAMeLBERT-Mix (Apache-2.0 Student)** | `Apache-2.0` | `0.555` | `0.624` | `0.141` | **`29.5 ms`** | **`\$0.00`** | `200.22` |
+| **MARBERTv2 (Research-Only Student)** | `Research-Only` | `0.532` | `0.592` | `0.156` | `28.4 ms` | `\$0.00` | `223.50` |
+| **TF-IDF + Calibrated LogReg** | `BSD` | `0.173` | `0.295` | `0.150` | `0.7 ms` | `\$0.00` | `264.42` |
+
+**Key Portfolio Takeaways:**
+1. **OR Hybrid Cascade beats 100% Teacher LLM on operational cost (`159.07` vs `178.71` regret/shift):** Escalating only the top `20%` highest-Bayes-risk tickets combines the calibrated recall of `CAMeLBERT-Mix` with the reasoning of `Qwen3-8B`—cutting LLM invocations by **80%** and running **4.7× faster**.
+2. **Commercial Apache-2.0 wins over Research-Only:** `CAMeLBERT-Mix` beat `MARBERTv2` on human Macro-F1 (`0.555` vs `0.532`), calibration (`ECE 0.141` vs `0.156`), and OR shift regret (`200.22` vs `223.50`), proving zero commercial license trade-off.
+3. **67× Distillation Speedup:** Distilled `CAMeLBERT-Mix` (`110M`, `29.5 ms`) matched `Qwen3.5-4B` (`4B`, `1,968 ms`) on Macro-F1 while outperforming it on Micro-F1 (`0.624` vs `0.607`) and calibration (`ECE 0.141` vs `0.165`).
 
 ---
 

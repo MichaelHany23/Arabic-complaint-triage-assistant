@@ -1,0 +1,286 @@
+{
+  "evaluation_split": "pilot_50_human_hard",
+  "evaluation_count": 50,
+  "distilled_train_count": 400,
+  "distilled_val_count": 100,
+  "teacher_model": "qwen3:8b",
+  "hardware": "NVIDIA GeForce RTX 5070 Laptop GPU (8 GB VRAM)",
+  "scorecard": [
+    {
+      "Contender": "TF-IDF + Calibrated LogReg",
+      "License": "BSD / Commercial",
+      "Macro-F1": 0.173,
+      "Micro-F1": 0.295,
+      "ECE": 0.15,
+      "List USD / 1K tickets": 0.0,
+      "p50 Latency (ms)": 0.66
+    },
+    {
+      "Contender": "CAMeLBERT-Mix (Apache-2.0 Student)",
+      "License": "Apache-2.0",
+      "Macro-F1": 0.555,
+      "Micro-F1": 0.624,
+      "ECE": 0.141,
+      "List USD / 1K tickets": 0.0,
+      "p50 Latency (ms)": 29.47
+    },
+    {
+      "Contender": "MARBERTv2 (Research-Only Student)",
+      "License": "Research-Only (Offline)",
+      "Macro-F1": 0.532,
+      "Micro-F1": 0.592,
+      "ECE": 0.156,
+      "List USD / 1K tickets": 0.0,
+      "p50 Latency (ms)": 28.37
+    },
+    {
+      "Contender": "Nuzul Hybrid Cascade (20% OR Gate)",
+      "License": "Apache-2.0 + Local/API",
+      "Macro-F1": 0.588,
+      "Micro-F1": 0.658,
+      "ECE": 0.135,
+      "List USD / 1K tickets": 0.18,
+      "p50 Latency (ms)": 379.18
+    },
+    {
+      "Contender": "Qwen3.5-4B (Local 8GB LLM)",
+      "License": "Apache-2.0 (Local GGUF)",
+      "Macro-F1": 0.556,
+      "Micro-F1": 0.607,
+      "ECE": 0.165,
+      "List USD / 1K tickets": 0.0,
+      "p50 Latency (ms)": 1967.8
+    },
+    {
+      "Contender": "Qwen3-8B (Local 8GB Teacher)",
+      "License": "Apache-2.0 (Local GGUF)",
+      "Macro-F1": 0.647,
+      "Micro-F1": 0.693,
+      "ECE": 0.135,
+      "List USD / 1K tickets": 0.9,
+      "p50 Latency (ms)": 1778.0
+    }
+  ],
+  "detailed_metrics": {
+    "TF-IDF + Calibrated LogReg": {
+      "macro_f1": 0.17323481116584563,
+      "macro_f1_ci95": [
+        0.10430251357837565,
+        0.23176659522425647
+      ],
+      "micro_f1": 0.29473684210526313,
+      "exact_match": 0.16,
+      "hamming_loss": 0.22333333333333333,
+      "ece": 0.1503396908405925,
+      "mean_brier": 0.153492622458059,
+      "per_class_f1": {
+        "housekeeping": 0.3448275862068966,
+        "maintenance": 0.0,
+        "front_desk": 0.5517241379310345,
+        "food_beverage": 0.0,
+        "facilities_it": 0.0,
+        "commercial_digest": 0.14285714285714285
+      }
+    },
+    "CAMeLBERT-Mix (Apache-2.0 Student)": {
+      "macro_f1": 0.5552590266875981,
+      "macro_f1_ci95": [
+        0.4357062890812891,
+        0.6457742485414844
+      ],
+      "micro_f1": 0.6242038216560509,
+      "exact_match": 0.26,
+      "hamming_loss": 0.19666666666666666,
+      "ece": 0.14128777703995604,
+      "mean_brier": 0.13695409195630615,
+      "per_class_f1": {
+        "housekeeping": 0.7755102040816326,
+        "maintenance": 0.3,
+        "front_desk": 0.8,
+        "food_beverage": 0.5,
+        "facilities_it": 0.5714285714285714,
+        "commercial_digest": 0.38461538461538464
+      }
+    },
+    "MARBERTv2 (Research-Only Student)": {
+      "macro_f1": 0.5323088747001791,
+      "macro_f1_ci95": [
+        0.398057100675047,
+        0.6170150836320192
+      ],
+      "micro_f1": 0.5921052631578947,
+      "exact_match": 0.22,
+      "hamming_loss": 0.20666666666666667,
+      "ece": 0.1561801174509865,
+      "mean_brier": 0.15923111946343724,
+      "per_class_f1": {
+        "housekeeping": 0.7727272727272727,
+        "maintenance": 0.2608695652173913,
+        "front_desk": 0.7692307692307693,
+        "food_beverage": 0.6666666666666666,
+        "facilities_it": 0.3076923076923077,
+        "commercial_digest": 0.4166666666666667
+      }
+    },
+    "Nuzul Hybrid Cascade (20% OR Gate)": {
+      "macro_f1": 0.5882117189008955,
+      "macro_f1_ci95": [
+        0.44759358459911375,
+        0.6766745870762098
+      ],
+      "micro_f1": 0.6580645161290323,
+      "exact_match": 0.28,
+      "hamming_loss": 0.17666666666666667,
+      "ece": 0.13471612794450827,
+      "mean_brier": 0.12745827510584015,
+      "per_class_f1": {
+        "housekeeping": 0.8085106382978723,
+        "maintenance": 0.2608695652173913,
+        "front_desk": 0.85,
+        "food_beverage": 0.5714285714285714,
+        "facilities_it": 0.5,
+        "commercial_digest": 0.5384615384615384
+      }
+    },
+    "Qwen3.5-4B (Local 8GB LLM)": {
+      "macro_f1": 0.5557083697176576,
+      "macro_f1_ci95": [
+        0.42763656256215615,
+        0.6622944195794259
+      ],
+      "micro_f1": 0.6067415730337079,
+      "exact_match": 0.22,
+      "hamming_loss": 0.23333333333333334,
+      "ece": 0.1648,
+      "mean_brier": 0.177014,
+      "per_class_f1": {
+        "housekeeping": 0.75,
+        "maintenance": 0.42105263157894735,
+        "front_desk": 0.8,
+        "food_beverage": 0.6,
+        "facilities_it": 0.35294117647058826,
+        "commercial_digest": 0.41025641025641024
+      }
+    },
+    "Qwen3-8B (Local 8GB Teacher)": {
+      "macro_f1": 0.6473979899718026,
+      "macro_f1_ci95": [
+        0.5119614863495677,
+        0.7350739912734798
+      ],
+      "micro_f1": 0.6933333333333334,
+      "exact_match": 0.3,
+      "hamming_loss": 0.15333333333333332,
+      "ece": 0.13509999999999997,
+      "mean_brier": 0.140207,
+      "per_class_f1": {
+        "housekeeping": 0.7804878048780488,
+        "maintenance": 0.5384615384615384,
+        "front_desk": 0.8421052631578947,
+        "food_beverage": 0.75,
+        "facilities_it": 0.3333333333333333,
+        "commercial_digest": 0.64
+      }
+    }
+  },
+  "hybrid_cascade_pareto": [
+    {
+      "escalation_pct": 0.0,
+      "macro_f1": 0.5553,
+      "api_usd_per_1k": 0.0,
+      "realized_misrouting_cost_per_ticket": 19.01
+    },
+    {
+      "escalation_pct": 4.0,
+      "macro_f1": 0.5752,
+      "api_usd_per_1k": 0.036,
+      "realized_misrouting_cost_per_ticket": 18.16
+    },
+    {
+      "escalation_pct": 10.0,
+      "macro_f1": 0.5934,
+      "api_usd_per_1k": 0.09,
+      "realized_misrouting_cost_per_ticket": 18.17
+    },
+    {
+      "escalation_pct": 16.0,
+      "macro_f1": 0.5902,
+      "api_usd_per_1k": 0.144,
+      "realized_misrouting_cost_per_ticket": 17.35
+    },
+    {
+      "escalation_pct": 20.0,
+      "macro_f1": 0.5882,
+      "api_usd_per_1k": 0.18,
+      "realized_misrouting_cost_per_ticket": 16.97
+    },
+    {
+      "escalation_pct": 30.0,
+      "macro_f1": 0.574,
+      "api_usd_per_1k": 0.27,
+      "realized_misrouting_cost_per_ticket": 16.84
+    },
+    {
+      "escalation_pct": 50.0,
+      "macro_f1": 0.5715,
+      "api_usd_per_1k": 0.45,
+      "realized_misrouting_cost_per_ticket": 19.61
+    },
+    {
+      "escalation_pct": 76.0,
+      "macro_f1": 0.6413,
+      "api_usd_per_1k": 0.684,
+      "realized_misrouting_cost_per_ticket": 19.25
+    },
+    {
+      "escalation_pct": 100.0,
+      "macro_f1": 0.6474,
+      "api_usd_per_1k": 0.9,
+      "realized_misrouting_cost_per_ticket": 20.47
+    }
+  ],
+  "or_shift_regret": [
+    {
+      "Model": "Oracle (Perfect Info)",
+      "Mean shift cost": 3.59,
+      "Mean SLA tardiness (min/shift)": 3.59,
+      "Downstream OR regret / shift": 0.0
+    },
+    {
+      "Model": "TF-IDF + Calibrated LogReg",
+      "Mean shift cost": 268.01,
+      "Mean SLA tardiness (min/shift)": 46.99,
+      "Downstream OR regret / shift": 264.42
+    },
+    {
+      "Model": "CAMeLBERT-Mix (Apache-2.0 Student)",
+      "Mean shift cost": 203.81,
+      "Mean SLA tardiness (min/shift)": 30.31,
+      "Downstream OR regret / shift": 200.22
+    },
+    {
+      "Model": "MARBERTv2 (Research-Only Student)",
+      "Mean shift cost": 227.09,
+      "Mean SLA tardiness (min/shift)": 40.67,
+      "Downstream OR regret / shift": 223.5
+    },
+    {
+      "Model": "Qwen3.5-4B (Local 8GB LLM)",
+      "Mean shift cost": 165.26,
+      "Mean SLA tardiness (min/shift)": 8.73,
+      "Downstream OR regret / shift": 161.67
+    },
+    {
+      "Model": "Qwen3-8B (Local 8GB Teacher)",
+      "Mean shift cost": 182.3,
+      "Mean SLA tardiness (min/shift)": 0.0,
+      "Downstream OR regret / shift": 178.71
+    },
+    {
+      "Model": "Nuzul Hybrid Cascade (20% OR Gate)",
+      "Mean shift cost": 162.66,
+      "Mean SLA tardiness (min/shift)": 16.62,
+      "Downstream OR regret / shift": 159.07
+    }
+  ]
+}
