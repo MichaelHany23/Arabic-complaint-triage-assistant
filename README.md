@@ -2,9 +2,12 @@
 **AI & Operations Research Guest Recovery Engine for MENA Hospitality**  
 *من شكوى النزيل إلى التوجيه التشغيلي الأمثل في أقل من 50 مللي ثانية*
 
+[![Live Demo](https://img.shields.io/badge/Live_Demo-nuzul--ai.streamlit.app-0F766E?logo=streamlit&logoColor=white)](https://nuzul-ai.streamlit.app/)
 [![License: Apache-2.0](https://img.shields.io/badge/License-Apache_2.0-9A6718.svg)](https://opensource.org/licenses/Apache-2.0)
 [![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-0F172A.svg)](pyproject.toml)
 [![OR Solver: HiGHS MILP](https://img.shields.io/badge/OR_Solver-HiGHS_MILP-0F766E.svg)](src/nuzul/or_engine/milp_dispatcher.py)
+
+> **Try the Live Console:** **[https://nuzul-ai.streamlit.app/](https://nuzul-ai.streamlit.app/)** — test multi-dialect Arabic complaint triage, solve live HiGHS MILP shift dispatch schedules, and explore the Predict-Then-Optimize Pareto curves.
 
 > **Executive Summary:** Most NLP complaint systems stop at *"predict a label with 0.50 cutoff."* **Nuzul AI (نُزُل)** bridges **Arabic Multi-Dialect NLP** and **Operations Research (`Predict-Then-Optimize`)**: temperature-calibrated multi-label probabilities drive a **Bayes cost-sensitive selective triage gate** and a **HiGHS Mixed-Integer Linear Programming (MILP) floor dispatch scheduler** (enforcing cross-department room precedence such as *Engineering leak repair before Housekeeping room cleaning*), paired with a **deterministic policy-verified Arabic reply drafter**.
 
