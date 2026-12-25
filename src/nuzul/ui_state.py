@@ -22,7 +22,9 @@ def get_cached_taxonomy() -> TaxonomyConfig:
 
 @st.cache_resource(max_entries=2)
 def get_active_router() -> tuple[Any, str]:
-    """Load ONNX or PyTorch CAMeLBERT-Mix router if trained, else fast synthetic demo router."""
+    """Load ONNX, local PyTorch, or HF Hub CAMeLBERT-Mix router, else calibrated demo router."""
+    import os
+
     onnx_path = REPO_ROOT / "artifacts" / "onnx" / "CAMeLBERT-Mix.onnx"
     ckpt_candidates = sorted((REPO_ROOT / "artifacts" / "checkpoints").glob("CAMeLBERT-Mix*/best_model"))
     if onnx_path.is_file() and ckpt_candidates:
@@ -39,6 +41,17 @@ def get_active_router() -> tuple[Any, str]:
 
             router = TorchArabicRouter(Path(ckpt_candidates[0]))
             return router, "CAMeLBERT-Mix (Fine-Tuned Apache-2.0 + Temp Scaled)"
+        except Exception:
+            pass
+    hf_repo = os.environ.get("NUZUL_HF_MODEL_REPO")
+    if hf_repo:
+        try:
+            from huggingface_hub import snapshot_download
+            from nuzul.models.encoder_trainer import TorchArabicRouter
+
+            local_dir = Path(snapshot_download(repo_id=hf_repo))
+            router = TorchArabicRouter(local_dir)
+            return router, f"CAMeLBERT-Mix (HF Hub: {hf_repo})"
         except Exception:
             pass
     tax = get_cached_taxonomy()

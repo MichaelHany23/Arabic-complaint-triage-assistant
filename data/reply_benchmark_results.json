@@ -1,0 +1,28 @@
+{
+  "modular_template_full_audit": {
+    "total_evaluated": 90,
+    "policy_pass_rate": 1.0,
+    "mean_word_count": 59.9,
+    "p50_latency_ms": 0.136
+  },
+  "pairwise_rubric_20_scenarios": {
+    "judge_model": "qwen3.5:4b (disjoint blind rubric judge)",
+    "guarded_qwen3_8b": {
+      "first_pass_policy_rate": 0.95,
+      "post_guardrail_pass_rate": 1.0,
+      "fallback_triggered_count": 0,
+      "mean_word_count": 29.9,
+      "p50_latency_ms": 8245.1,
+      "mean_issue_coverage_0_to_2": 0.95,
+      "mean_hospitality_tone_1_to_5": 2.35
+    },
+    "verified_modular_template": {
+      "first_pass_policy_rate": 1.0,
+      "post_guardrail_pass_rate": 1.0,
+      "mean_word_count": 57.4,
+      "p50_latency_ms": 0.141,
+      "mean_issue_coverage_0_to_2": 1.05,
+      "mean_hospitality_tone_1_to_5": 3.75
+    }
+  }
+}

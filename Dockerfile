@@ -12,6 +12,8 @@ COPY pyproject.toml README.md streamlit_app.py ./
 COPY .streamlit ./.streamlit
 COPY configs ./configs
 COPY data/synthetic_presets.json ./data/synthetic_presets.json
+COPY data/real_benchmark_results.json ./data/real_benchmark_results.json
+COPY data/reply_benchmark_results.json ./data/reply_benchmark_results.json
 COPY src ./src
 COPY app_pages ./app_pages
 

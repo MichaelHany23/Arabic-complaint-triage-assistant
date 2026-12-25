@@ -108,7 +108,20 @@ Evaluated across **6 contenders** distilled locally via `qwen3:8b` (`400` train 
 **Key Portfolio Takeaways:**
 1. **OR Hybrid Cascade beats 100% Teacher LLM on operational cost (`159.07` vs `178.71` regret/shift):** Escalating only the top `20%` highest-Bayes-risk tickets combines the calibrated recall of `CAMeLBERT-Mix` with the reasoning of `Qwen3-8B`—cutting LLM invocations by **80%** and running **4.7× faster**.
 2. **Commercial Apache-2.0 wins over Research-Only:** `CAMeLBERT-Mix` beat `MARBERTv2` on human Macro-F1 (`0.555` vs `0.532`), calibration (`ECE 0.141` vs `0.156`), and OR shift regret (`200.22` vs `223.50`), proving zero commercial license trade-off.
-3. **67× Distillation Speedup:** Distilled `CAMeLBERT-Mix` (`110M`, `29.5 ms`) matched `Qwen3.5-4B` (`4B`, `1,968 ms`) on Macro-F1 while outperforming it on Micro-F1 (`0.624` vs `0.607`) and calibration (`ECE 0.141` vs `0.165`).
+3. **67× Distillation Speedup:** Distilled `CAMeLBERT-Mix` (`110M`, `29.5 ms` RTX 5070 GPU / `193.4 ms` CPU-only ONNX Runtime) matched `Qwen3.5-4B` (`4B`, `1,968 ms`) on Macro-F1 while outperforming it on Micro-F1 (`0.624` vs `0.607`) and calibration (`ECE 0.141` vs `0.165`).
+
+![Nuzul AI Predict-Then-Optimize Empirical Results](docs/assets/predict_then_optimize_results.png)
+
+![Nuzul AI HiGHS MILP Optimal Floor Dispatch Gantt](docs/assets/milp_shift_gantt.png)
+
+### Guarded Arabic Reply Benchmark (`90`-Review Policy Audit + `20`-Pair Blind Rubric)
+
+| Reply Generator | First-Pass Policy Safe | Post-Guardrail Safe | Mean Words | p50 Latency | Blind Tone (`1–5`) | Blind Coverage (`0–2`) |
+|---|---:|---:|---:|---:|---:|---:|
+| **Verified Modular Arabic Template** | **`100.0%`** (`90/90`) | **`100.0%`** | `57.4` | **`0.14 ms`** | **`3.75`** | **`1.05`** |
+| **Guarded Local `Qwen3-8B` (with retry)** | `95.0%` | **`100.0%`** | `29.9` | `8,245 ms` | `2.35` | `0.95` |
+
+*Scored blindly by disjoint `qwen3.5:4b` rubric judge; deterministic policy verifier caught and auto-repaired `100%` of unauthorized compensation / coverage violations.*
 
 ---
 

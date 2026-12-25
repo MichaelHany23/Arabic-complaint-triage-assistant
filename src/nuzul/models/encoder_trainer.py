@@ -196,6 +196,7 @@ def export_encoder_to_onnx(
             "logits": {0: "batch_size"},
         },
         opset_version=17,
+        dynamo=False,
     )
     return onnx_output_path
 
@@ -227,14 +228,18 @@ class OnnxArabicRouter:
             max_length=self.max_length,
             return_tensors="np",
         )
-        logits = self.session.run(
-            ["logits"],
-            {
-                "input_ids": enc["input_ids"].astype(np.int64),
-                "attention_mask": enc["attention_mask"].astype(np.int64),
-            },
-        )[0]
-        return expit(logits / self.temperatures[None, :])
+        all_logits: list[np.ndarray] = []
+        for idx in range(len(cleaned)):
+            row_logits = self.session.run(
+                ["logits"],
+                {
+                    "input_ids": enc["input_ids"][idx : idx + 1].astype(np.int64),
+                    "attention_mask": enc["attention_mask"][idx : idx + 1].astype(np.int64),
+                },
+            )[0]
+            all_logits.append(row_logits[0])
+        logits = np.asarray(all_logits, dtype=np.float64)
+        return np.clip(expit(logits / self.temperatures[None, :]), 0.01, 0.99)
 
 
 class TorchArabicRouter:
